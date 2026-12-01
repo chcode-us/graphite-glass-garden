@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Info } from "lucide-react";
-import { Footer, Header, NewYear, Pill, SectionTitle, TG, tgText } from "@/components/site/shared";
-import { Backdrop } from "@/components/site/fx";
+import { PageShell } from "@/components/layout/PageShell";
+import { Pill } from "@/components/ui-kit/Pill";
+import { SectionTitle } from "@/components/ui-kit/SectionTitle";
+import { TG, tgText } from "@/lib/links";
 
 export const Route = createFileRoute("/telegram-accounts")({
   head: () => ({
@@ -27,9 +29,7 @@ const steps = [["Запрос", "Напишите, какой аккаунт и 
 
 function Accounts() {
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      <Backdrop />
-      <Header links={[{ href: "/", label: "Портфолио" }, { href: "#catalog", label: "Каталог" }, { href: "#process", label: "Как купить" }]} />
+    <PageShell nav={[{ href: "/", label: "Портфолио" }, { href: "#catalog", label: "Каталог" }, { href: "#process", label: "Как купить" }]}>
       <section className={`${W} grid gap-10 pb-20 pt-20 md:grid-cols-[1.3fr_1fr] md:items-center md:pt-28`}>
         <div className="animate-rise">
           <p className="eyebrow mb-6 text-muted-foreground">chcode / telegram market</p>
@@ -86,8 +86,6 @@ function Accounts() {
           <div className="mt-8"><Pill href={TG}>Написать @vlaidst</Pill></div>
         </div>
       </section>
-      <NewYear />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }
