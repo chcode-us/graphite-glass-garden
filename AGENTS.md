@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+# AGENTS
+- Site is a static two-page portfolio (/, /telegram-accounts) with shared pieces in src/components/site/shared.tsx; no backend needed.

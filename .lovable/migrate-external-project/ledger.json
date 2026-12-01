@@ -1,0 +1,3 @@
+[{"capability":"static pages (portfolio, telegram catalog, redirect)","source":"index.html, telegram-accounts/index.html, accounts.html","outcome":"recreate","status":"done","next_action":"none"},
+{"capability":"new year countdown + greeting","source":"index.html script","outcome":"recreate","status":"done","next_action":"none"},
+{"capability":"database/auth/integrations","source":"none detected","outcome":"n/a","status":"verified","next_action":"none"}]
