@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 # AGENTS
-- Site is a static two-page portfolio (/, /telegram-accounts) with shared pieces in src/components/site/shared.tsx; no backend needed.
+- Site is a static two-page portfolio (/, /telegram-accounts); shared UI in src/components/site/shared.tsx, glass/parallax/reveal effects in src/components/site/fx.tsx and the glass/spotlight utilities in styles.css; no backend.

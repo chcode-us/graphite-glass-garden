@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Info } from "lucide-react";
 import { Footer, Header, NewYear, Pill, SectionTitle, TG, tgText } from "@/components/site/shared";
+import { Backdrop } from "@/components/site/fx";
 
 export const Route = createFileRoute("/telegram-accounts")({
   head: () => ({
@@ -26,7 +27,8 @@ const steps = [["Запрос", "Напишите, какой аккаунт и 
 
 function Accounts() {
   return (
-    <div className="min-h-screen">
+    <div className="relative min-h-screen overflow-x-clip">
+      <Backdrop />
       <Header links={[{ href: "/", label: "Портфолио" }, { href: "#catalog", label: "Каталог" }, { href: "#process", label: "Как купить" }]} />
       <section className={`${W} grid gap-10 pb-20 pt-20 md:grid-cols-[1.3fr_1fr] md:items-center md:pt-28`}>
         <div className="animate-rise">
@@ -35,7 +37,7 @@ function Accounts() {
           <p className="mt-8 max-w-md text-lg text-muted-foreground">Подбор и продажа Telegram-аккаунтов. Напишите напрямую, чтобы получить список доступных вариантов, характеристики и условия передачи.</p>
           <div className="mt-8 flex flex-wrap gap-3"><Pill href="#catalog">Смотреть категории</Pill><Pill href={TG} variant="lime">Связаться в Telegram</Pill></div>
         </div>
-        <div className="animate-float relative aspect-square overflow-hidden rounded-[2.5rem] bg-gradient-ink p-8 text-ink-foreground shadow-card">
+        <div className="animate-float relative aspect-square overflow-hidden rounded-[2.5rem] relative glass p-8 text-ink-foreground shadow-card">
           <div className="absolute -bottom-20 -right-20 size-72 rounded-full bg-lime/25 blur-3xl" />
           <p className="eyebrow text-ink-muted">Account market / 2027</p>
           <div className="absolute inset-0 grid place-items-center whitespace-nowrap font-display text-[7rem] font-bold tracking-tighter"><span>tg<span className="text-lime">.</span></span></div>
@@ -47,8 +49,8 @@ function Accounts() {
         <SectionTitle n="01 / Catalogue" title="Выбери формат" accent="своего запроса." text="На странице представлены категории, а не фиктивные объявления. Конкретные позиции, цена и доступность подтверждаются лично перед сделкой." />
         <div className="grid gap-4 md:grid-cols-3">
           {cats.map((c, k) => (
-            <div key={c.t} className="flex flex-col rounded-[2rem] border border-border bg-card p-7 shadow-card transition-transform hover:-translate-y-1">
-              <div className="flex justify-between"><span className="grid size-14 place-items-center rounded-2xl bg-lime font-display text-2xl text-ink">{c.i}</span><span className="eyebrow text-muted-foreground">Telegram / 0{k + 1}</span></div>
+            <div key={c.t} className="flex flex-col rounded-[2rem] relative glass p-7 shadow-card transition-transform hover:-translate-y-1">
+              <div className="flex justify-between"><span className="grid size-14 place-items-center rounded-2xl bg-lime font-display text-2xl text-background">{c.i}</span><span className="eyebrow text-muted-foreground">Telegram / 0{k + 1}</span></div>
               <p className="eyebrow mt-8 text-muted-foreground">{c.s}</p>
               <h3 className="mt-2 text-2xl font-bold">{c.t}</h3>
               <p className="mt-2 flex-1 text-muted-foreground">{c.d}</p>
@@ -62,9 +64,9 @@ function Accounts() {
         <SectionTitle n="02 / Simple process" title="Чётко. Лично." accent="Без сюрпризов." />
         <div className="grid gap-4 md:grid-cols-4">
           {steps.map(([t, d], k) => (
-            <div key={t} className="rounded-[2rem] border border-border bg-card p-7 shadow-card">
+            <div key={t} className="rounded-[2rem] relative glass p-7 shadow-card">
               <p className="eyebrow text-muted-foreground">Step / 0{k + 1}</p>
-              <div className="mt-6 font-display text-6xl font-bold text-foreground/15">0{k + 1}</div>
+              <div className="mt-6 font-display text-6xl font-bold text-lime/30">0{k + 1}</div>
               <h3 className="mt-2 text-2xl font-bold">{t}</h3>
               <p className="mt-2 text-muted-foreground">{d}</p>
             </div>
@@ -77,7 +79,7 @@ function Accounts() {
       </section>
 
       <section className={`${W} py-16`}>
-        <div className="rounded-[2.5rem] bg-gradient-lime p-8 text-ink md:p-14">
+        <div className="rounded-[2.5rem] bg-gradient-lime p-8 text-background md:p-14">
           <p className="eyebrow mb-4">03 / Contact</p>
           <h2 className="text-5xl font-bold leading-[0.95] md:text-7xl">Need details?<br />Let's talk.</h2>
           <p className="mt-6 text-lg">Актуальный список и условия — в личных сообщениях.</p>

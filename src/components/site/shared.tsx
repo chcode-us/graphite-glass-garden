@@ -8,14 +8,14 @@ export const tgText = (t: string) => `${TG}?text=${encodeURIComponent(t)}`;
 export function Logo() {
   return (
     <Link to="/" className="font-display text-2xl font-bold tracking-tighter">
-      chcode<span className="text-lime drop-shadow-[0_0_1px_var(--ink)]">.</span>
+      chcode<span className="text-lime ">.</span>
     </Link>
   );
 }
 
 export function Header({ links }: { links: { href: string; label: string }[] }) {
   return (
-    <header className="sticky top-4 z-50 mx-auto mt-4 flex w-[min(1180px,calc(100%-2rem))] items-center justify-between rounded-full border border-border bg-card/80 py-2 pl-6 pr-2 shadow-card backdrop-blur-xl">
+    <header className="sticky top-4 z-50 mx-auto mt-4 flex w-[min(1180px,calc(100%-2rem))] items-center justify-between rounded-full glass py-2 pl-6 pr-2">
       <Logo />
       <nav className="hidden gap-7 text-sm font-semibold text-muted-foreground md:flex">
         {links.map((l) =>
@@ -33,14 +33,14 @@ export function Header({ links }: { links: { href: string; label: string }[] }) 
 
 export function Pill({ href, children, variant = "ink" }: { href: string; children: ReactNode; variant?: "ink" | "lime" | "ghost" }) {
   const styles = {
-    ink: "bg-ink text-ink-foreground hover:bg-ink-soft",
-    lime: "bg-gradient-lime text-ink shadow-lime hover:brightness-105",
-    ghost: "border border-border bg-card text-foreground hover:bg-secondary",
+    ink: "glass text-ink-foreground hover:bg-ink-soft",
+    lime: "bg-gradient-lime text-background shadow-lime hover:brightness-105",
+    ghost: "glass text-foreground hover:bg-secondary",
   }[variant];
   const ext = href.startsWith("http");
   return (
     <a href={href} target={ext ? "_blank" : undefined} rel={ext ? "noreferrer" : undefined}
-      className={`group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-all ${styles}`}>
+      className={`tap group relative inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-all ${styles}`}>
       {children}
       <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
@@ -81,7 +81,7 @@ export function NewYear() {
 
   return (
     <section className="mx-auto w-[min(1180px,calc(100%-2rem))] py-10">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-ink p-8 text-ink-foreground md:p-14">
+      <div className="relative overflow-hidden rounded-[2.5rem] relative glass p-8 text-ink-foreground md:p-14">
         <div className="absolute -right-20 -top-20 size-72 rounded-full bg-lime/20 blur-3xl" />
         {!open ? (
           <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
@@ -93,7 +93,7 @@ export function NewYear() {
             </div>
             <div className="grid grid-cols-4 gap-3">
               {(parts ?? [["--", "дней"], ["--", "часов"], ["--", "минут"], ["--", "секунд"]]).map(([v, l]) => (
-                <div key={l} className="rounded-2xl border border-ink-line bg-ink-soft/60 p-4 text-center">
+                <div key={l} className="rounded-2xl relative glass p-4 text-center">
                   <div className="font-display text-3xl font-bold tabular-nums md:text-5xl">{typeof v === "number" ? String(v).padStart(2, "0") : v}</div>
                   <div className="eyebrow mt-1 text-[0.6rem] text-ink-muted">{l}</div>
                 </div>
