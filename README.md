@@ -1,24 +1,15 @@
-# Graphite Glass Garden
+# chcode. — портфолио
 
-поправь мой сайт на более красивый вариант, из гитхаба, ttps://github.com/chcode-us/site
+Сайт-визитка: Telegram-боты, парсеры, автоматизация, сайты и серверы.
+Тёмный «стеклянный» дизайн, параллакс, каталог Telegram-аккаунтов и новогоднее поздравление.
 
-This project was built with [Lovable](https://lovable.dev).
+## Стек
+React 19, TanStack Start, Vite, Tailwind CSS v4.
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/edac1174-9b71-586f-b6d7-fa11f7f3834d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
+## Запуск
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
 ```
+
+Связь: [@vlaidst](https://t.me/vlaidst)
