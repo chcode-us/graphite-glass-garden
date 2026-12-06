@@ -1,7 +1,8 @@
 import { Bot, Code2 } from "lucide-react";
 import { Pill } from "@/components/ui-kit/Pill";
 import { Floater, useParallax } from "@/components/ui-kit/Parallax";
-import { TG } from "@/lib/links";
+import { GITHUB, TG } from "@/lib/links";
+import { GithubIcon, TelegramIcon } from "@/components/ui-kit/BrandIcons";
 import { container } from "@/components/ui-kit/styles";
 
 export function Hero() {
@@ -23,6 +24,12 @@ export function Hero() {
       </Floater>
       <Floater depth={25} className="bottom-24 right-0 hidden sm:block" dur={6}>
         <div className="relative glass flex items-center gap-2 rounded-full px-4 py-2 font-mono text-sm"><Bot className="size-4 text-lime" /> aiogram 3</div>
+      </Floater>
+      <Floater depth={-35} className="left-1/4 top-4 hidden md:block" dur={6.5}>
+        <a href={TG} target="_blank" rel="noreferrer" aria-label="Telegram" className="relative glass grid size-16 place-items-center rounded-2xl"><TelegramIcon className="size-7 text-lime" /></a>
+      </Floater>
+      <Floater depth={45} className="bottom-6 right-1/4 hidden md:block" dur={7.5}>
+        <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub" className="relative glass grid size-14 place-items-center rounded-2xl"><GithubIcon className="size-6 text-lime" /></a>
       </Floater>
       <Floater depth={60} className="right-1/4 top-6 hidden md:block" dur={9}>
         <div className="relative glass rounded-xl px-3 py-2 font-display text-xl font-bold">Py</div>
