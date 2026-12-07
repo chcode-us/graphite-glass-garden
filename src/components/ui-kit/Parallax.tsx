@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Tracks the pointer over the page and exposes it as --px/--py (-1..1) on the
+ * Tracks the pointer over the element and exposes it as --px/--py (-1..1) on the
  * returned element. No React state, so moving the mouse costs zero renders.
  */
 export function useParallax<T extends HTMLElement>() {
@@ -10,17 +10,23 @@ export function useParallax<T extends HTMLElement>() {
     const el = ref.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     let frame = 0;
+    let x = 0;
+    let y = 0;
     const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(frame);
+      x = e.clientX;
+      y = e.clientY;
+      if (frame) return;
+
       frame = requestAnimationFrame(() => {
-        el.style.setProperty("--px", String((e.clientX / innerWidth) * 2 - 1));
-        el.style.setProperty("--py", String((e.clientY / innerHeight) * 2 - 1));
+        frame = 0;
+        el.style.setProperty("--px", String((x / innerWidth) * 2 - 1));
+        el.style.setProperty("--py", String((y / innerHeight) * 2 - 1));
       });
     };
-    addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointermove", onMove);
     };
   }, []);
   return ref;

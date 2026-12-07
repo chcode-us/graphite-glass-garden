@@ -1,18 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { useInView } from "@/hooks/use-in-view";
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; hue: number };
 
 // Lightweight canvas salute. Runs only while visible, skips for reduced motion,
 // and caps particles so phones stay smooth.
-export function Fireworks({ active }: { active: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+export function Fireworks() {
+  const [ref, active] = useInView<HTMLCanvasElement>({ once: false, threshold: 0 });
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx || !active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = Math.min(devicePixelRatio, 1.5);
     const resize = () => {
       canvas.width = canvas.offsetWidth * dpr;
       canvas.height = canvas.offsetHeight * dpr;
@@ -66,7 +67,7 @@ export function Fireworks({ active }: { active: boolean }) {
       cancelAnimationFrame(frame);
       removeEventListener("resize", resize);
     };
-  }, [active]);
+  }, [active, ref]);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 size-full" />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-svh w-full" />;
 }

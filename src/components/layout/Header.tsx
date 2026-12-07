@@ -7,7 +7,7 @@ type NavLink = { href: string; label: string };
 
 export function Header({ links }: { links: NavLink[] }) {
   return (
-    <header className="sticky top-4 z-50 mx-auto mt-4 flex w-[min(1180px,calc(100%-2rem))] items-center justify-between rounded-full glass py-2 pl-6 pr-2">
+    <header className="sticky top-4 z-50 mx-auto mt-4 flex w-[min(1180px,calc(100%-2rem))] items-center justify-between rounded-full glass glass-header py-2 pl-6 pr-2">
       <Logo />
       <nav className="hidden gap-7 text-sm font-semibold text-muted-foreground md:flex">
         {links.map(({ href, label }) =>

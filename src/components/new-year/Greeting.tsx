@@ -3,17 +3,14 @@ import { POEM } from "./poem";
 import { Pill } from "@/components/ui-kit/Pill";
 import { Reveal } from "@/components/ui-kit/Reveal";
 import { TelegramIcon } from "@/components/ui-kit/BrandIcons";
-import { useInView } from "@/hooks/use-in-view";
 import { tgText } from "@/lib/links";
 
 const stanzas = POEM.split("\n\n");
 
 export function Greeting() {
-  const [ref, visible] = useInView<HTMLDivElement>({ once: false, threshold: 0 });
-
   return (
-    <div ref={ref} className="relative -m-8 min-h-screen overflow-hidden p-8 md:-m-14 md:p-14">
-      <Fireworks active={visible} />
+    <div className="relative -m-8 min-h-screen overflow-hidden p-8 md:-m-14 md:p-14">
+      <Fireworks />
       <div className="relative mx-auto max-w-3xl py-16 text-center">
         <p className="eyebrow animate-rise text-lime">chcode / birthday & new year edition</p>
         <div className="animate-glow animate-rise select-none font-display text-[clamp(7rem,28vw,18rem)] font-bold leading-none tracking-tighter text-gradient [animation-delay:200ms]">

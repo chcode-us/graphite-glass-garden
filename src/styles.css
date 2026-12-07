@@ -140,7 +140,7 @@
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.04em; }
   ::selection { background: var(--lime); color: var(--background); }
-  body { background: radial-gradient(120% 80% at 50% 0%, var(--background-deep), var(--background) 60%) fixed; min-height: 100vh; }
+  body { background-image: radial-gradient(120% 80% at 50% 0%, var(--background-deep), var(--background) 60%); background-size: 100% 100svh; background-repeat: no-repeat; min-height: 100vh; }
 }
 
 @utility bg-gradient-lime { background-image: var(--gradient-lime); }
@@ -168,7 +168,6 @@
 /* Glass panel with 1px gradient border via mask */
 @utility glass {
   background: var(--gradient-ink);
-  backdrop-filter: blur(22px) saturate(150%);
   box-shadow: var(--shadow-card);
   border-radius: inherit;
   &::before {
@@ -195,7 +194,9 @@
     transition: opacity .3s;
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--cyan) 18%, transparent), transparent 60%);
   }
-  &:hover::after { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after { opacity: 1; }
+  }
 }
 @utility text-gradient {
   background: var(--gradient-lime);
@@ -204,8 +205,23 @@
   color: transparent;
 }
 @utility tap { transition: transform .15s; &:active { transform: scale(.96); } }
-@keyframes blob { 50% { transform: translate(6%, -8%) scale(1.15); } }
-@utility animate-blob { animation: blob 16s ease-in-out infinite; }
+.backdrop {
+  background:
+    radial-gradient(ellipse 32rem 30rem at 5% 10%, color-mix(in oklab, var(--lime) 15%, transparent), transparent),
+    radial-gradient(ellipse 29rem 28rem at 95% 47%, color-mix(in oklab, var(--indigo) 20%, transparent), transparent),
+    radial-gradient(ellipse 26rem 25rem at 50% 100%, color-mix(in oklab, var(--violet) 10%, transparent), transparent);
+}
+
+.glass-header {
+  background: linear-gradient(150deg, color-mix(in oklab, var(--background) 90%, white), var(--background));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-header {
+    background: color-mix(in oklab, var(--background) 84%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
 @utility reveal {
   opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1);
   &[data-shown="true"] { opacity: 1; transform: none; }
@@ -215,7 +231,6 @@
 @utility parallax {
   transform: translate3d(calc(var(--px, 0) * var(--depth, 0px)), calc(var(--py, 0) * var(--depth, 0px)), 0);
   transition: transform .4s ease-out;
-  will-change: transform;
 }
 @keyframes glow {
   50% { filter: drop-shadow(0 0 40px color-mix(in oklab, var(--lime) 60%, transparent)); }
@@ -223,9 +238,14 @@
 @utility animate-glow { animation: glow 3s ease-in-out infinite; }
 
 /* Offscreen sections skip layout/paint until scrolled near. */
-main > section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+main > section:not(:first-child) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
+@media (pointer: coarse) {
+  .animate-float, .animate-marquee { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
