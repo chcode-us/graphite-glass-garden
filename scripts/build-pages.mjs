@@ -4,12 +4,12 @@ import { mkdir, writeFile, copyFile } from "node:fs/promises";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
-const base = (process.env.PAGES_BASE ?? "/chcode-portfolio/").replace(/\/?$/, "/");
+const base = (process.env.PAGES_BASE ?? "/graphite-glass-garden/").replace(/\/?$/, "/");
 const pages = ["", "telegram-accounts"];
 
 execSync("vite build", { stdio: "inherit", env: { ...process.env, GITHUB_PAGES: "1", PAGES_BASE: base } });
 
-const server = await import(pathToFileURL("dist/server/index.mjs").href);
+const server = await import(pathToFileURL("dist/server/server.js").href);
 const handler = server.default.fetch ?? server.default;
 
 for (const page of pages) {

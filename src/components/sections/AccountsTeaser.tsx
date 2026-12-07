@@ -28,7 +28,7 @@ export function AccountsTeaser() {
         <Info className="size-5 shrink-0 text-lime" />
         <p>Конкретные аккаунты, цены и остатки здесь не указаны, чтобы не публиковать неактуальные предложения. Перед сделкой проверяйте происхождение аккаунта, безопасность передачи и соответствие правилам Telegram. Не передавайте третьим лицам свои личные данные и коды доступа.</p>
       </div>
-      <div className="mt-6"><Pill href="/telegram-accounts">Открыть полный каталог</Pill></div>
+      <div className="mt-6"><Pill href={`${import.meta.env.BASE_URL}telegram-accounts`}>Открыть полный каталог</Pill></div>
     </section>
   );
 }

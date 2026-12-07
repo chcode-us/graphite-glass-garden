@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { SectionTitle } from "@/components/ui-kit/SectionTitle";
 import { Reveal } from "@/components/ui-kit/Reveal";
 import { trackSpotlight } from "@/lib/spotlight";
@@ -43,12 +44,12 @@ export function Projects() {
           </article>
         </Reveal>
         <Reveal delay={240}>
-          <a href="/telegram-accounts" onMouseMove={trackSpotlight} className={`${card} flex h-full flex-col p-7`}>
+          <Link to="/telegram-accounts" onMouseMove={trackSpotlight} className={`${card} flex h-full flex-col p-7`}>
             <p className="eyebrow text-muted-foreground">04 — Marketplace</p>
             <div className="my-4 font-display text-5xl font-bold">tg<span className="text-lime">.</span></div>
             <h3 className="text-2xl font-bold">Telegram accounts ↗</h3>
             <p className="mt-2 text-sm text-muted-foreground">Каталог и подбор аккаунтов.</p>
-          </a>
+          </Link>
         </Reveal>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">Проекты представлены как направления и концепции разработки. Не все функции являются готовыми публичными релизами.</p>
